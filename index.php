@@ -1,3 +1,17 @@
+<?php
+require 'db/connection.php';
+
+$query = "SELECT * FROM students";
+$result = mysqli_query($conn, $query);
+
+while ($row = mysqli_fetch_assoc($result)) {
+    echo $row['name'] . " - " . $row['email'];
+    echo '<a href="edit.php?id=' . $row['id'] .'">EDIT</a>';
+    echo ' | ';
+    echo '<a href="delete.php?id=' . $row['id'] .'" onclick="return confirm(\'Yakin mau dihapus?\')">HAPUS</a> <br>';
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,24 +20,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Belajar API PHP</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Belajar Database</title>
 </head>
+
 <body>
-    <h1>Message Form</h1>
-    <form action="submit.php" method="POST">
+    <h1>Form Input Siswa</h1>
+    <form action="create.php" method="POST">
         <label>Nama :</label>
         <input type="text" name="nama"> <br>
 
         <label>Email :</label>
-        <input type="text" name="email"> <br>
+        <input type="email" name="email"> <br>
 
-        <label>Nomor Telepon :</label>
-        <input type="text" name="telepon"> <br>
+        <label>Umur :</label>
+        <input type="number" name="umur"> <br>
 
-        <label>Pesan :</label>
-        <textarea name="pesan"></textarea> <br>
+        <label>Alamat :</label>
+        <input type="text" name="alamat"> <br>
 
-        <button type="submit">Kirim</button>
+        <button type="submit">Simpan</button>
     </form>
+
+    <h2>Data Siswa</h2>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Email</th>
+            <th>Umur</th>
+            <th>Alamat</th>
+            <th>Aksi</th>
+        </tr>
+        <?php
+        
+        $query = "SELECT * FROM students";
+        $result = mysqli_query($conn, $query);
+        
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo "<tr>";
+            echo "<td>{$row['id']}</td>";
+            echo "<td>{$row['name']}</td>";
+            echo "<td>{$row['email']}</td>";
+            echo "<td>{$row['age']}</td>";
+            echo "<td>{$row['address']}</td>";
+            echo "<td>
+                    <a href='edit.php?id={$row['id']}'>EDIT</a> |
+                    <a href='delete.php?id={$row['id']}' onclick=\"return confirm('Yakin mau dihapus?')\">HAPUS</a>
+                </td>";
+            echo "</tr>";
+            
+        }
+        ?>
+    </table>
 </body>
 </html>
